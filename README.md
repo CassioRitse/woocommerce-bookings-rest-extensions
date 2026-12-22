@@ -30,12 +30,18 @@ Tested with WordPress 7.2, PHP 8.3, WooCommerce 11.3.1 and WooCommerce Bookings 
 
 ## Installation
 
-1. Download [`bookings-rest-extensions.zip`](bookings-rest-extensions.zip) from this repository.
+1. Download `bookings-rest-extensions.zip` from the [latest release](https://github.com/CassioRitse/woocommerce-bookings-rest-extensions/releases/latest).
 2. In wp-admin, go to **Plugins → Add New → Upload Plugin**, upload the zip and activate it. When updating, choose **Replace current with uploaded**.
 3. Check that the routes are registered:
 
 ```bash
 curl -s https://example.com/wp-json/wc-bookings-ext/v1 | jq '.routes | keys'
+```
+
+Do not use GitHub's **Code → Download ZIP**: that archive has the plugin one folder too deep, and WordPress rejects it with "No valid plugins were found". To build the zip from source, run this from the repository root:
+
+```bash
+zip -r bookings-rest-extensions.zip bookings-rest-extensions -x '*.DS_Store'
 ```
 
 ## Authentication
@@ -221,8 +227,13 @@ bookings-rest-extensions/             plugin source
 └── includes/
     ├── class-wcbre-bookings-controller.php    extends WC_Bookings_REST_Booking_Controller
     └── class-wcbre-resources-controller.php   extends WC_Bookings_REST_Resources_Controller
-bookings-rest-extensions.zip          installable build of the folder above
 ```
+
+## Releasing a new version
+
+1. Bump `Version:` in the header of `bookings-rest-extensions/bookings-rest-extensions.php`.
+2. Build the zip with the command in [Installation](#installation).
+3. Create a GitHub release tagged with the version (for example `v1.0.2`) and attach `bookings-rest-extensions.zip` to it.
 
 ## License
 
